@@ -1,0 +1,193 @@
+@import "tailwindcss";
+
+:root {
+  --background: #ffffff;
+  --foreground: #262c3e;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: "Inter", "Segoe UI", Arial, Helvetica, sans-serif;
+  --font-mono: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  background: var(--background);
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: "Inter", "Segoe UI", Arial, Helvetica, sans-serif;
+}
+
+button {
+  cursor: pointer;
+}
+
+button:disabled {
+  cursor: not-allowed;
+}
+
+.decor {
+  position: absolute;
+  pointer-events: none;
+  border-radius: 9999px;
+  filter: blur(3px);
+}
+
+.decor-peach {
+  top: -15rem;
+  right: -10rem;
+  width: min(48vw, 42rem);
+  height: min(48vw, 42rem);
+  background: rgba(239, 183, 166, 0.48);
+  box-shadow: 0 0 70px rgba(239, 183, 166, 0.32);
+}
+
+.decor-blue {
+  bottom: -17rem;
+  left: -12rem;
+  width: min(32vw, 30rem);
+  height: min(32vw, 30rem);
+  background: rgba(216, 229, 247, 0.82);
+}
+
+.desktop-cabin,
+.mobile-cabin {
+  overflow: hidden;
+  border: 1px solid #edf0f5;
+  background: linear-gradient(180deg, #ffffff 0%, #f2f7fd 100%);
+  box-shadow: inset 0 18px 42px rgba(255, 255, 255, 0.75);
+}
+
+.desktop-cabin {
+  flex: 1 1 0;
+  min-height: 0;
+  height: auto;
+  width: min(100%, 35rem);
+  border-radius: 50% 50% 2.2rem 2.2rem / 14% 14% 2.2rem 2.2rem;
+}
+
+.mobile-cabin {
+  height: calc(100svh - 25rem);
+  min-height: 18rem;
+  max-height: 29rem;
+  width: 100%;
+  border-radius: 50% 50% 2.1rem 2.1rem / 12% 12% 2.1rem 2.1rem;
+}
+
+.cabin-scroll {
+  height: 100%;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scrollbar-color: #efc5b9 transparent;
+  scroll-behavior: smooth;
+}
+
+.cabin-scroll::-webkit-scrollbar { width: 6px; }
+.cabin-scroll::-webkit-scrollbar-thumb { border-radius: 99px; background: #efc5b9; }
+.cabin-content { display: flex; min-height: 100%; flex-direction: column; align-items: center; gap: 2.25rem; padding: 2.5rem 2.5rem 4rem; }
+.seat-section { scroll-margin-top: 1rem; }
+.seat-is-selected { animation: seat-pop 420ms cubic-bezier(.2, 1.45, .45, 1); }
+@keyframes seat-pop {
+  0% { transform: scale(1); }
+  42% { transform: scale(1.18) translateY(-2px); }
+  72% { transform: scale(.96) translateY(1px); }
+  100% { transform: scale(1); }
+}
+.cabin-nav { display: flex; max-width: 100%; gap: .35rem; overflow-x: auto; padding: .25rem; border-radius: 999px; background: #f6f7fb; scrollbar-width: none; }
+.cabin-nav::-webkit-scrollbar { display: none; }
+.cabin-nav button { white-space: nowrap; border-radius: 999px; padding: .48rem .85rem; color: #99a2b6; font-size: .78rem; font-weight: 800; transition: background .2s, color .2s, box-shadow .2s; }
+.cabin-nav button.is-active { background: #ffffff; color: #e9755f; box-shadow: 0 5px 14px rgba(123, 139, 164, .16); }
+
+.seat-progress {
+  height: .42rem;
+  width: 13rem;
+  overflow: hidden;
+  border-radius: 999px;
+  background: #e9ded9;
+  box-shadow: inset 0 1px 2px rgba(73, 52, 46, .08);
+}
+.seat-progress span {
+  position: relative;
+  display: block;
+  height: 100%;
+  min-width: 0;
+  border-radius: inherit;
+  background: linear-gradient(90deg, #f5a18d, #e9755f 55%, #ffb09d);
+  box-shadow: 0 0 12px rgba(233, 117, 95, .55);
+  transition: width 620ms cubic-bezier(.22, 1.35, .36, 1);
+}
+.seat-progress span::after {
+  position: absolute;
+  top: 0;
+  right: -1rem;
+  width: 1.5rem;
+  height: 100%;
+  content: "";
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,.9), transparent);
+  animation: progress-shine 1.4s ease-in-out infinite;
+}
+.selected-seat-card { display: flex; align-items: center; gap: .7rem; border-radius: 1.25rem; background: #f8f8fa; padding: .75rem; box-shadow: 0 10px 24px rgba(67, 75, 98, .07); animation: selection-card-in .35s cubic-bezier(.2, 1.35, .4, 1); }
+.selected-seat-label { display: flex; height: 2.8rem; width: 2.8rem; flex: 0 0 auto; align-items: center; justify-content: center; border-radius: .85rem; background: #e9755f; color: #fff; font-size: .9rem; font-weight: 900; }
+.selected-seat-card h3 { color: #252a3c; font-size: .88rem; font-weight: 800; line-height: 1.15; }
+.selected-seat-card p { margin-top: .18rem; color: #9aa2b3; font-size: .68rem; line-height: 1.1; white-space: nowrap; }
+.selected-seat-card strong { color: #252a3c; font-size: .85rem; }
+.remove-seat { display: flex; height: 2rem; width: 2rem; flex: 0 0 auto; align-items: center; justify-content: center; border-radius: .7rem; background: #eeeae8; color: #aeb2bc; font-size: 1.15rem; line-height: 1; transition: background .2s, color .2s, transform .2s; }
+.remove-seat:hover { background: #fff0ec; color: #e9755f; transform: scale(1.08); }
+@keyframes selection-card-in { from { opacity: 0; transform: translateY(-8px) scale(.96); } to { opacity: 1; transform: translateY(0) scale(1); } }
+@keyframes progress-shine { from { transform: translateX(-6rem); } to { transform: translateX(1.5rem); } }
+
+.route-plane { animation: fly-route 3.8s ease-in-out infinite; }
+@keyframes fly-route {
+  0% { left: 0; transform: rotate(-4deg); }
+  48% { left: calc(100% - 1.25rem); transform: rotate(4deg); }
+  52% { left: calc(100% - 1.25rem); transform: scaleX(-1) rotate(-4deg); }
+  100% { left: 0; transform: scaleX(-1) rotate(4deg); }
+}
+
+.route-arc {
+  position: absolute;
+  inset: 0.2rem 0.3rem auto;
+  height: 5.5rem;
+  border-top: 3px dashed #efb19f;
+  border-radius: 50% 50% 0 0;
+  transform: translateY(2.4rem);
+}
+
+@media (max-width: 1023px) {
+  .decor-peach {
+    top: -16rem;
+    right: -17rem;
+    width: 36rem;
+    height: 36rem;
+  }
+
+  .decor-blue {
+    width: 22rem;
+    height: 22rem;
+  }
+
+  .cabin-content { padding: 1.8rem 1.3rem 3rem; gap: 1.6rem; }
+}
+
+@media (min-width: 1024px) {
+  .desktop-cabin + * { min-height: 0; }
+}
+
+@media (max-width: 430px) {
+  .phone-frame {
+    border-radius: 3.2rem;
+    padding-left: 1.45rem;
+    padding-right: 1.45rem;
+  }
+
+  .cabin-nav button { padding-left: .7rem; padding-right: .7rem; }
+}
