@@ -37,10 +37,10 @@ export default function AirplaneCheckout() {
   }
 
   return (
-    <main className="min-h-screen overflow-hidden bg-white text-[#262c3e]">
+    <main className="min-h-screen overflow-x-hidden bg-white text-[#262c3e]">
 
-      <section className="hidden h-screen lg:block">
-        <div className="grid h-full w-full grid-cols-[0.9fr_2.25fr_1.1fr] overflow-hidden bg-white">
+      <section className="hidden min-h-screen lg:block">
+        <div className="grid min-h-[60rem] w-full grid-cols-[0.9fr_2.25fr_1.1fr] overflow-hidden bg-white">
           <FlightDetails selectedSeats={selectedSeats} total={total} />
           <SeatMap selectedSeats={selectedSeats} onToggleSeat={toggleSeat} />
           <CheckoutSummary selectedSeats={selectedSeats} total={total} onRemoveSeat={toggleSeat} />
